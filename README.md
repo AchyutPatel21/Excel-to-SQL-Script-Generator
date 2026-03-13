@@ -31,6 +31,9 @@ The application is configured via the `App.config` file. Update the following se
   <!-- Mapping of Excel Columns to Database PK columns. 
        Format: ExcelColumn1:DbColumn1,ExcelColumn2:DbColumn2 -->
   <add key="IdentifierColumns" value="Material:MDG_MaterialNumber,Plant:MDG_Plant" />
+  
+  <!-- Target Database Table Name -->
+  <add key="TableName" value="dbo.ZINIBPT_MATERIAL" />
 </appSettings>
 ```
 

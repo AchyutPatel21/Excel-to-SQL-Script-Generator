@@ -1,4 +1,4 @@
-﻿using ExcelHighlight;
+using ExcelHighlight;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -15,6 +15,7 @@ namespace ExcelSQL
         {
             string excelPath = ConfigurationManager.AppSettings["ExcelPath"];
             string identifierMapping = ConfigurationManager.AppSettings["IdentifierColumns"];
+            string tableName = ConfigurationManager.AppSettings["TableName"] ?? "dbo.ZINIBPT_MATERIAL";
             
             // Extract only the Excel column names for the library
             string excelColumns = string.Join(",", identifierMapping.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
@@ -29,7 +30,7 @@ namespace ExcelSQL
                 
                 if (rows.Count > 0)
                 {
-                    GenerateSqlScript(rows, identifierMapping);
+                    GenerateSqlScript(rows, identifierMapping, tableName);
                 }
             }
             catch (Exception ex)
@@ -41,7 +42,7 @@ namespace ExcelSQL
             Console.ReadLine();
         }
 
-        static void GenerateSqlScript(List<HighlightUpdate> rows, string identifierMapping)
+        static void GenerateSqlScript(List<HighlightUpdate> rows, string identifierMapping, string tableName)
         {
             StringBuilder sb = new StringBuilder();
             int updateCount = 0;
@@ -89,7 +90,7 @@ namespace ExcelSQL
                 }
 
                 string sql =
-                    $"UPDATE dbo.ZINIBPT_MATERIAL SET {string.Join(", ", setParts)} " +
+                    $"UPDATE {tableName} SET {string.Join(", ", setParts)} " +
                     $"WHERE {string.Join(" AND ", whereParts)};";
 
                 sb.AppendLine(sql);
